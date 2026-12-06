@@ -10,6 +10,9 @@ Outil Python **100 % automatisé** qui télécharge les données de marché, dé
 ![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?logo=streamlit&logoColor=white)
 ![SciPy](https://img.shields.io/badge/SciPy-Markowitz-8CAAE6?logo=scipy&logoColor=white)
 
+
+**▶️ Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Dynamic-Equity-Portfolio-Allocation-?quickstart=1)
+
 ---
 
 ## 🎯 Problématique
@@ -45,11 +48,15 @@ yfinance → Features → Targets ML → Random Forest → Signaux hybrides → 
 
 ## 🖥️ Dashboard Streamlit (5 onglets)
 
+[![Ouvrir le dashboard dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Dynamic-Equity-Portfolio-Allocation-?quickstart=1)
+
+👉 Clique sur le bouton : GitHub ouvre un environnement en ligne et **lance le dashboard automatiquement** (compte GitHub requis). Au premier démarrage, le dashboard télécharge les données et entraîne la Random Forest (quelques minutes), puis tu peux explorer les résultats.
+
+En local :
 ```bash
 pip install -r requirements.txt
 streamlit run dashboard.py
 ```
-Au premier lancement, le dashboard télécharge lui-même les données et entraîne le modèle (quelques minutes), puis affiche les résultats.
 
 - **Synthèse** : métriques clés, courbe de capital, comparaison aux benchmarks
 - **Signaux** : historique BUY / HOLD / SELL par actif
