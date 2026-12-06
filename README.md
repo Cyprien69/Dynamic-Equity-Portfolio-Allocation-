@@ -3,7 +3,7 @@
 > Projet de fin d'année **ESME — Innovative Engineering** (mars – Juin 2026)
 > Lana Köll · Cyprien Fau · Maud Royer
 
-Outil Python **100 % automatisé** qui télécharge les données de marché, détecte les tendances (haussière / neutre / baissière), construit un portefeuille optimisé et le backteste sur plus de 15 ans, le tout restitué dans un **dashboard Streamlit interactif**.
+Outil Python **100 % automatisé** qui télécharge les données de marché, détecte les tendances (haussière / neutre / baissière), construit un portefeuille optimisé et le backteste de 2013 à 2026 (données depuis 2010), le tout restitué dans un **dashboard Streamlit interactif**.
 
 ![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-Random%20Forest-F7931E?logo=scikitlearn&logoColor=white)
