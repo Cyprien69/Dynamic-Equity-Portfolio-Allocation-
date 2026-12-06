@@ -1,6 +1,6 @@
-# 📈 Allocation dynamique d'un portefeuille equity — Momentum + Random Forest
+# Allocation dynamique d'un portefeuille equity | Momentum + Random Forest
 
-> Projet de fin d'année **ESME — Innovative Engineering** (mars – mai 2026)
+> Projet de fin d'année **ESME — Innovative Engineering** (mars – Juin 2026)
 > Lana Köll · Cyprien Fau · Maud Royer
 
 Outil Python **100 % automatisé** qui télécharge les données de marché, détecte les tendances (haussière / neutre / baissière), construit un portefeuille optimisé et le backteste sur plus de 15 ans, le tout restitué dans un **dashboard Streamlit interactif**.
@@ -11,14 +11,14 @@ Outil Python **100 % automatisé** qui télécharge les données de marché, dé
 ![SciPy](https://img.shields.io/badge/SciPy-Markowitz-8CAAE6?logo=scipy&logoColor=white)
 
 
-**▶️ Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Dynamic-Equity-Portfolio-Allocation-?quickstart=1)
+** Essayer le dashboard en ligne :** [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Dynamic-Equity-Portfolio-Allocation-?quickstart=1)
 
 ---
 
-## 🎯 Problématique
+##  Problématique
 Comment concevoir un outil automatisé capable de traiter des données financières complexes pour déterminer si un actif est en tendance haussière, baissière ou neutre, et en tirer une allocation de portefeuille robuste ?
 
-## 📊 Résultats du backtest (2010 – 2026)
+##  Résultats du backtest (2010 – 2026)
 
 | Indicateur | Stratégie hybride | Momentum pur |
 |---|---|---|
@@ -28,11 +28,9 @@ Comment concevoir un outil automatisé capable de traiter des données financiè
 | Ratio de Sharpe | **1,01** | 0,84 |
 | Max drawdown | **−29,8 %** | −50 % |
 
-➡️ La Random Forest agit comme un **filtre de protection** : peu de coût en marché haussier, forte réduction des pertes en krach.
-
-> ⚠️ Résultats de backtest sur données historiques : ils ne préjugent pas des performances futures.
-
-## 🧠 Méthode
+ On se rend compte que la Random Forest agit comme un **filtre de protection** : peu de coût en marché haussier, forte réduction des pertes en krach.
+ 
+##  Méthode
 
 ```
 yfinance → Features → Targets ML → Random Forest → Signaux hybrides → Markowitz → Backtest → Dashboard
@@ -46,11 +44,11 @@ yfinance → Features → Targets ML → Random Forest → Signaux hybrides → 
 6. **Allocation Markowitz** : maximisation du Sharpe sur 252 j, 5 actifs max, 20 % max par actif, 5 % de cash minimum.
 7. **Gestion du risque** : budget investi réduit selon le VIX (95 % → 80 % → 60 %), stop-loss à −15 %, coûts de transaction de 0,1 %.
 
-## 🖥️ Dashboard Streamlit (5 onglets)
+##  Dashboard Streamlit (5 onglets)
 
 [![Ouvrir le dashboard dans GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Cyprien69/Dynamic-Equity-Portfolio-Allocation-?quickstart=1)
 
-👉 Clique sur le bouton : GitHub ouvre un environnement en ligne et **lance le dashboard automatiquement** (compte GitHub requis). Au premier démarrage, le dashboard télécharge les données et entraîne la Random Forest (quelques minutes), puis tu peux explorer les résultats.
+ Cliquer sur le bouton : GitHub ouvrir un environnement en ligne et **lance le dashboard automatiquement** (compte GitHub requis). Au premier démarrage, le dashboard télécharge les données et entraîne la Random Forest (quelques minutes), puis  explorer les résultats. Sinon ouvrir le streamlit via VS Code classique avec la methode ci-dessous.
 
 En local :
 ```bash
@@ -64,7 +62,7 @@ streamlit run dashboard.py
 - **Comparaison** : hybride vs momentum pur vs S&P 500
 - **Portefeuille perso** : l'utilisateur compose son propre portefeuille et le compare à l'IA
 
-## 🚀 Lancer le projet
+##  Lancer le projet
 
 ```bash
 git clone https://github.com/Cyprien69/Dynamic-Equity-Portfolio-Allocation-.git
@@ -79,7 +77,7 @@ pip install -r requirements.txt
 python main.py         # pipeline complet + ouverture du dashboard
 ```
 
-## 📁 Structure
+##  Structure
 
 | Fichier | Rôle |
 |---|---|
@@ -98,5 +96,5 @@ python main.py         # pipeline complet + ouverture du dashboard
 | `config/config.json` | Univers d'actifs et paramètres |
 | `docs/Pitch_Portfolio_Equity_v2.pptx` | Présentation du projet |
 
-## 🔭 Perspectives
+##  Perspectives d'améliorations
 LSTM / Transformers · validation walk-forward · univers élargi (obligations, crypto) · exécution live via API broker.
