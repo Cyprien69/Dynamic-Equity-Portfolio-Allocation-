@@ -44,6 +44,13 @@ yfinance → Features → Targets ML → Random Forest → Signaux hybrides → 
 7. **Gestion du risque** : budget investi réduit selon le VIX (95 % → 80 % → 60 %), stop-loss à −15 %, coûts de transaction de 0,1 %.
 
 ## 🖥️ Dashboard Streamlit (5 onglets)
+
+```bash
+pip install -r requirements.txt
+streamlit run dashboard.py
+```
+Au premier lancement, le dashboard télécharge lui-même les données et entraîne le modèle (quelques minutes), puis affiche les résultats.
+
 - **Synthèse** : métriques clés, courbe de capital, comparaison aux benchmarks
 - **Signaux** : historique BUY / HOLD / SELL par actif
 - **État du portefeuille** : allocation à une date donnée
@@ -80,8 +87,8 @@ python main.py         # pipeline complet + ouverture du dashboard
 | `backtest_engine.py` | Backtest avec stop-loss et coûts |
 | `metrics.py` | Rendement, volatilité, Sharpe, drawdown, VaR / CVaR |
 | `benchmark.py`, `momentum_benchmark.py` | Benchmarks S&P 500 et momentum pur |
-| `dashboard.py` | Dashboard Streamlit |
-| `Config/config.json` | Univers d'actifs et paramètres |
+| `dashboard.py` | Dashboard Streamlit (lance le pipeline automatiquement au premier démarrage) |
+| `config/config.json` | Univers d'actifs et paramètres |
 | `docs/Pitch_Portfolio_Equity_v2.pptx` | Présentation du projet |
 
 ## 🔭 Perspectives

@@ -91,10 +91,33 @@ def metric_row(name, hist):
 # =========================
 # Chargement des fichiers
 # =========================
-st.set_page_config(page_title="Portfolio Dashboard", layout="wide")
+st.set_page_config(page_title="Allocation dynamique — Momentum + Random Forest", page_icon="📈", layout="wide")
 
 cfg = read_json("config/config.json")
 paths = cfg["paths"]
+
+# =========================
+# Premier lancement : calcul automatique des résultats
+# =========================
+REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
+if not all(project_path(p).exists() for p in REQUIRED):
+    import subprocess, sys
+    from main import STEPS
+    st.title("📈 Allocation dynamique d'un portefeuille equity")
+    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
+            "Cela prend quelques minutes, une seule fois.")
+    bar = st.progress(0.0)
+    with st.status("Calcul du pipeline…", expanded=True) as status:
+        for i, (name, script) in enumerate(STEPS, 1):
+            st.write(f"⏳ {name}")
+            res = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT, capture_output=True, text=True)
+            if res.returncode != 0:
+                status.update(label=f"Échec à l'étape : {name}", state="error")
+                st.code(res.stderr[-3000:])
+                st.stop()
+            bar.progress(i / len(STEPS))
+        status.update(label="Pipeline terminé ✅", state="complete")
+    st.rerun()
 
 history = read_csv(paths["portfolio_history"])
 benchmark = read_csv(paths["benchmark_history"])
@@ -133,8 +156,10 @@ metrics = compute_metrics(hist_view)
 # =========================
 # Titre
 # =========================
-st.title("Allocation dynamique portfolio equity")
-st.caption("Stratégie hybride : Momentum + Random Forest + Markowitz")
+st.title("📈 Allocation dynamique d'un portefeuille equity")
+st.markdown("Stratégie hybride **Momentum (75 %) + Random Forest (25 %)**, pondérée par **Markowitz** "
+            "et protégée par un **filtre VIX** et un **stop-loss**, sur un univers de 97 actions et ETF. "
+            "Projet ESME 2026 · Lana Köll, Cyprien Fau, Maud Royer.")
 
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Synthèse",

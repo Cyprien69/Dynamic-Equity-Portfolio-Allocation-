@@ -9,7 +9,7 @@ def project_path(p):
     return p if p.is_absolute() else ROOT / p
 
 def load_config():
-    with open(project_path('Config/config.json'), encoding='utf-8') as f:
+    with open(project_path('config/config.json'), encoding='utf-8') as f:
         return json.load(f)
 
 def ensure_parent(p):
