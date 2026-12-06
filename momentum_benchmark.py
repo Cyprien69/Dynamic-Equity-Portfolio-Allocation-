@@ -15,6 +15,8 @@ def main():
     feat = add_momentum(feat[feat['Ticker'].isin(get_investable_tickers(cfg))], cfg) # Ajoute les scores momentum aux données
     dates = pd.DatetimeIndex(sorted(feat['Date'].unique())) 
     dates = pd.DatetimeIndex(pd.Series(dates, index=dates).groupby(dates.to_period('M')).max().values) 
+    start = pd.read_csv(project_path(p['weights_raw']), parse_dates=['Date'])['Date'].min() 
+    dates = dates[dates >= start] # meme periode que la strategie hybride pour comparer correctement
     rows, max_w, top_n = [], float(s['max_weight_per_asset']), int(s['top_n_assets']) 
     
     for d in dates: 
