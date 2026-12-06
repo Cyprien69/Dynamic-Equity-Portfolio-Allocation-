@@ -60,8 +60,8 @@ Au premier lancement, le dashboard télécharge lui-même les données et entra�
 ## 🚀 Lancer le projet
 
 ```bash
-git clone https://github.com/Cyprien69/Portfolio-Allocation-RF.git
-cd Portfolio-Allocation-RF
+git clone https://github.com/Cyprien69/Dynamic-Equity-Portfolio-Allocation-.git
+cd Dynamic-Equity-Portfolio-Allocation-
 python start.py        # installe les dépendances manquantes, lance le pipeline puis le dashboard
 ```
 
