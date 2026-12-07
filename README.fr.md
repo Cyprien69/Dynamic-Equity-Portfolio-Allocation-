@@ -30,6 +30,8 @@ Comment concevoir un outil automatisé capable de traiter des données financiè
 | Ratio de Sharpe | **1,09** | 0,95 | 0,85 |
 | Max drawdown | **−29,3 %** | −50,6 % | −33,7 % |
 
+Chiffres arrêtés à juin 2026. Le dashboard peut mettre les données à jour jusqu'à aujourd'hui (bouton dans la barre latérale) : les chiffres évoluent donc légèrement avec le temps.
+
 La Random Forest est réentraînée chaque année uniquement sur le passé (walk-forward) : toutes les prédictions utilisées dans le backtest sont hors échantillon. Les années 2010 – 2012 servent seulement à l'entraînement initial, d'où un backtest qui démarre en 2013.
 
  On se rend compte que la Random Forest agit comme un **filtre de protection** : peu de coût en marché haussier, forte réduction des pertes en krach.

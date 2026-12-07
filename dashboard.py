@@ -91,32 +91,44 @@ def metric_row(name, hist):
 # =========================
 # Chargement des fichiers
 # =========================
-st.set_page_config(page_title="Allocation dynamique — Momentum + Random Forest", page_icon="📈", layout="wide")
+st.set_page_config(page_title="Allocation dynamique — Momentum + Random Forest", layout="wide")
 
 cfg = read_json("config/config.json")
 paths = cfg["paths"]
 
 # =========================
-# Premier lancement : calcul automatique des résultats
+# Calcul du pipeline (premier lancement ou mise à jour)
 # =========================
-REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
-if not all(project_path(p).exists() for p in REQUIRED):
-    import subprocess, sys
+import subprocess, sys
+
+def run_pipeline():
     from main import STEPS
-    st.title("📈 Allocation dynamique d'un portefeuille equity")
-    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
-            "Cela prend quelques minutes, une seule fois.")
     bar = st.progress(0.0)
     with st.status("Calcul du pipeline…", expanded=True) as status:
         for i, (name, script) in enumerate(STEPS, 1):
-            st.write(f"⏳ {name}")
+            st.write(name)
             res = subprocess.run([sys.executable, str(ROOT / script)], cwd=ROOT, capture_output=True, text=True)
             if res.returncode != 0:
                 status.update(label=f"Échec à l'étape : {name}", state="error")
                 st.code(res.stderr[-3000:])
                 st.stop()
             bar.progress(i / len(STEPS))
-        status.update(label="Pipeline terminé ✅", state="complete")
+        status.update(label="Pipeline terminé", state="complete")
+
+REQUIRED = [paths[k] for k in ("portfolio_history", "benchmark_history", "signals", "weights_raw", "prices")]
+if not all(project_path(p).exists() for p in REQUIRED):
+    st.title("Allocation dynamique d'un portefeuille equity")
+    st.info("Premier lancement : téléchargement des données de marché et entraînement de la Random Forest. "
+            "Cela prend quelques minutes, une seule fois.")
+    run_pipeline()
+    st.rerun()
+
+last_data = read_prices(paths["prices"]).index.max()
+st.sidebar.caption(f"Données jusqu'au {last_data:%d/%m/%Y}")
+if (pd.Timestamp.today().normalize() - last_data).days > 7:
+    st.sidebar.warning("Les données ne sont pas à jour.")
+if st.sidebar.button("Mettre à jour les données", use_container_width=True):
+    run_pipeline()
     st.rerun()
 
 history = read_csv(paths["portfolio_history"])
@@ -156,7 +168,7 @@ metrics = compute_metrics(hist_view)
 # =========================
 # Titre
 # =========================
-st.title("📈 Allocation dynamique d'un portefeuille equity")
+st.title("Allocation dynamique d'un portefeuille equity")
 st.markdown("Stratégie hybride **Momentum (75 %) + Random Forest (25 %)**, pondérée par **Markowitz** "
             "et protégée par un **filtre VIX** et un **stop-loss**, sur un univers de 97 actions et ETF. "
             "Projet ESME 2026 · Lana Köll, Cyprien Fau, Maud Royer.")

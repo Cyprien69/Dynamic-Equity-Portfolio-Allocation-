@@ -30,6 +30,8 @@ How can we design an automated tool able to process complex financial data, dete
 | Sharpe ratio | **1.09** | 0.95 | 0.85 |
 | Max drawdown | **−29.3%** | −50.6% | −33.7% |
 
+Figures as of June 2026. The dashboard can update the data to today (button in the sidebar), so the figures change slightly over time.
+
 The Random Forest is retrained every year using past data only (walk-forward): every prediction used in the backtest is out-of-sample. The years 2010 – 2012 are only used for the initial training, which is why the backtest starts in 2013.
 
 The Random Forest acts as a **protective filter**: little cost in bull markets, strong reduction of losses during crashes.
